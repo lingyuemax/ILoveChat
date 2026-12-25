@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <AppLang Condition="'$(AppLang)' == ''">zh</AppLang>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName Condition="'$(AppLang)' == 'en'">ILoveChat</AssemblyName>
+    <AssemblyName Condition="'$(AppLang)' != 'en'">我爱聊天</AssemblyName>
+    <Product Condition="'$(AppLang)' == 'en'">ILoveChat</Product>
+    <Product Condition="'$(AppLang)' != 'en'">我爱聊天</Product>
+    <DefineConstants Condition="'$(AppLang)' == 'en'">$(DefineConstants);LANG_EN</DefineConstants>
+    <RootNamespace>LiteAIChat</RootNamespace>
+    <ApplicationIcon>Assets\moon.ico</ApplicationIcon>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\moon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WpfMath" Version="0.12.0" />
+  </ItemGroup>
+</Project>
